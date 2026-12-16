@@ -8,4 +8,5 @@ MANIFEST			This list of files
 README.md
 share/sample-config.json
 t/basic.t
+t/per-feed-limits.t
 Changes.md
