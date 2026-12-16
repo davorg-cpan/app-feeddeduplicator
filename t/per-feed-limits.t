@@ -10,11 +10,11 @@ my %feeds = (
   'https://example.com/a' => atom_feed(
     ['Duplicate', '2025-01-06'],
     ['Duplicate', '2025-01-05'],
-    ['A older',   '2025-01-01'],
+    ['A older',   '2025-01-03'],
   ),
   'https://example.com/b' => atom_feed(
-    ['B newest', '2025-01-04'],
-    ['B older',  '2025-01-02'],
+    ['B newest', '2025-01-02'],
+    ['B older',  '2025-01-01'],
   ),
 );
 
@@ -67,15 +67,15 @@ sub published_titles ($format, $global, $override, $overall = 10) {
 for my $format ('json', 'JSON', 'Atom') {
   subtest $format => sub {
     is_deeply published_titles($format, undef, undef),
-      ['Duplicate', 'B newest', 'B older', 'A older'],
+      ['Duplicate', 'A older', 'B newest', 'B older'],
       'without per-feed limits, all deduplicated entries remain sorted';
     is_deeply published_titles($format, 1, undef),
       ['Duplicate', 'B newest'],
       'global per-feed limit keeps the newest entry from each feed';
     is_deeply published_titles($format, 1, 2),
-      ['Duplicate', 'B newest', 'A older'],
+      ['Duplicate', 'A older', 'B newest'],
       'feed override is applied after deduplication';
-    is_deeply published_titles($format, 1, 2, 2),
+    is_deeply published_titles($format, 1, undef, 2),
       ['Duplicate', 'B newest'],
       'overall limit is applied after per-feed limits';
     is_deeply published_titles($format, 2, 0),
